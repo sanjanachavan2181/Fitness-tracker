@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+    <!-- Chart.js -->
+    
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1><i class="fa-solid fa-dumbbell"></i> Fitness Tracker</h1>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <i class="fa-solid fa-shoe-prints"></i>
+            <h3>Steps</h3>
+            <h2 id="totalSteps">0</h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-fire"></i>
+            <h3>Calories</h3>
+            <h2 id="totalCalories">0</h2>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-clock"></i>
+            <h3>Workout</h3>
+            <h2 id="totalMinutes">0 min</h2>
+        </div>
+
+    </div>
+
+    <!-- Progress -->
+
+    <div class="progress-section">
+
+        <h3>Daily Goal Progress</h3>
+
+        <label>Steps</label>
+        <progress id="stepProgress" value="0" max="10000"></progress>
+
+        <label>Calories</label>
+        <progress id="calorieProgress" value="0" max="1000"></progress>
+
+        <label>Workout</label>
+        <progress id="workoutProgress" value="0" max="120"></progress>
+
+    </div>
+
+    <!-- Add Activity -->
+
+    <div class="form">
+
+        <h2>Add Activity</h2>
+
+        <input
+        type="text"
+        id="exercise"
+        placeholder="Exercise Name">
+
+        <select id="type">
+            <option>Cardio</option>
+            <option>Strength</option>
+            <option>Yoga</option>
+            <option>Cycling</option>
+            <option>Walking</option>
+            <option>Running</option>
+        </select>
+
+        <input
+        type="number"
+        id="minutes"
+        placeholder="Workout Minutes">
+
+        <input
+        type="number"
+        id="calories"
+        placeholder="Calories Burned">
+
+        <input
+        type="number"
+        id="steps"
+        placeholder="Steps">
+
+        <button onclick="addActivity()">
+            <i class="fa-solid fa-plus"></i>
+            Add Activity
+        </button>
+
+    </div>
+
+    <!-- Activity Table -->
+
+    <div class="history">
+
+        <h2>Activity History</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Exercise</th>
+                    <th>Type</th>
+                    <th>Minutes</th>
+                    <th>Calories</th>
+                    <th>Steps</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="activityTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Weekly Chart -->
+
+   <div class="chart-container">
+
+    <h2>Calories Burned</h2>
+
+    <canvas id="fitnessChart"></canvas>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
